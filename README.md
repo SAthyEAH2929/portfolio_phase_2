@@ -1,4 +1,4 @@
-# 🪐 3D Miniature Planet Portfolio
+# Portfolio Phase 2
 
 > An interactive, gamified 3D planet portfolio built with **Three.js**, **Vanilla JavaScript**, and **Vite** showcasing the game development journey, Unity & C# projects, mechanics, and technical skills of **Sathya Narayanan B**.
 
