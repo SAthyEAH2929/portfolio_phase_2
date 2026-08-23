@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sathya Narayanan B | Unity & C# Game Developer | 3D Planet Portfolio</title>
+  <meta name="description" content="A tiny walkable 3D planet portfolio for Sathya Narayanan B, Unity & C# Game Developer & Designer. Walk around, explore games, mechanics, and skills." />
+  <meta name="keywords" content="Game Developer, Unity, C#, Portfolio, 3D Planet, Sathya Narayanan, Game Design, 2D Platformer, 3D Horror Game" />
+  <meta name="author" content="Sathya Narayanan B" />
+  <meta name="theme-color" content="#81BFBC" />
+
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- WebGL 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="planet-spinner">
+        <div class="planet-ring"></div>
+        <div class="planet-core"></div>
+        <div class="planet-crater c1"></div>
+        <div class="planet-crater c2"></div>
+      </div>
+      <h1 class="loading-title">Sathya Narayanan B</h1>
+      <p class="loading-subtitle">Forming the 3D Miniature Planet...</p>
+      <div class="loading-bar-track">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <p class="loading-tip">Tip: Use WASD / Arrows to walk, drag to orbit the planet, or click any landmark!</p>
+    </div>
+  </div>
+
+  <!-- Minimal HUD Overlay -->
+  <div id="hud-container" class="hud-container">
+    <!-- Top Left: Title & Live Zone Chip -->
+    <div class="hud-top-left">
+      <div class="brand-badge" id="btn-brand-home">
+        <div class="brand-avatar">🪐</div>
+        <div class="brand-info">
+          <span class="brand-name">Sathya Narayanan B</span>
+          <span class="brand-role">Unity & C# Game Dev</span>
+        </div>
+      </div>
+
+      <div class="zone-pill">
+        <span id="hud-zone-icon" class="zone-icon">🏕️</span>
+        <span id="hud-current-zone" class="zone-name">Landing Camp</span>
+      </div>
+    </div>
+
+    <!-- Top Center: Fast Travel Navigation Bar -->
+    <nav class="hud-top-center" id="hud-warp-nav">
+      <button class="warp-btn active" data-zone="home" title="Jump to Landing Camp">
+        <span class="w-icon">🏕️</span>
+        <span class="w-label">Home</span>
+      </button>
+      <button class="warp-btn" data-zone="about" title="Jump to Developer Cabin">
+        <span class="w-icon">🏠</span>
+        <span class="w-label">About</span>
+      </button>
+      <button class="warp-btn" data-zone="projects" title="Jump to Arcade Plaza">
+        <span class="w-icon">🎮</span>
+        <span class="w-label">Projects</span>
+      </button>
+      <button class="warp-btn" data-zone="skills" title="Jump to Botanical Garden">
+        <span class="w-icon">🌿</span>
+        <span class="w-label">Skills</span>
+      </button>
+      <button class="warp-btn" data-zone="contact" title="Jump to Beacon Dock">
+        <span class="w-icon">📮</span>
+        <span class="w-label">Contact</span>
+      </button>
+    </nav>
+
+    <!-- Top Right: Audio, Day/Night & Reader Toggles -->
+    <div class="hud-top-right">
+      <button id="btn-audio-toggle" class="hud-btn" title="Toggle Lo-Fi Music & Ambient Sound">
+        🔇 Sound
+      </button>
+      <button id="btn-daynight-toggle" class="hud-btn" title="Toggle Day / Night Sky">
+        ☀️ Day
+      </button>
+      <button id="btn-reader-toggle" class="hud-btn hud-btn-accent" title="Open Accessible 2D Text View">
+        📖 2D View
+      </button>
+    </div>
+
+    <!-- Bottom Left: Keyboard & Touch Controls Helper -->
+    <div class="hud-bottom-left" id="controls-helper">
+      <div class="controls-tooltip">
+        <span class="k-key">W</span><span class="k-key">A</span><span class="k-key">S</span><span class="k-key">D</span> / Arrows to Walk &nbsp;•&nbsp;
+        <span class="k-key">Shift</span> Sprint &nbsp;•&nbsp;
+        <span class="k-key">Space</span> Jump &nbsp;•&nbsp;
+        <span class="k-key">Drag</span> Orbit Camera
+      </div>
+    </div>
+
+    <!-- Bottom Right: Proximity Interaction Toast -->
+    <div id="hud-interaction-prompt" class="hud-bottom-right hidden">
+      <div class="interaction-toast">
+        <div class="prompt-pulse">✨</div>
+        <span id="prompt-text">Press [E] or Click to Inspect</span>
+        <button class="prompt-action-btn">Inspect →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls (Analog Joystick + Action Buttons) -->
+  <div id="joystick-container" class="joystick-container hidden">
+    <div id="joystick-base" class="joystick-base">
+      <div id="joystick-knob" class="joystick-knob"></div>
+    </div>
+
+    <div class="touch-actions">
+      <button id="touch-jump-btn" class="touch-btn jump-btn" aria-label="Jump">
+        <span>🦘</span>
+        <label>Jump</label>
+      </button>
+      <button id="touch-interact-btn" class="touch-btn interact-btn" aria-label="Interact">
+        <span>✨</span>
+        <label>Inspect</label>
+      </button>
+    </div>
+  </div>
+
+  <!-- Accessible Modal Backdrop & Window -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-container" class="modal-container">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close Dialog">✕</button>
+      <div id="modal-content" class="modal-content">
+        <!-- Injected dynamically by ModalManager.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2D Reader Drawer Overlay -->
+  <div id="reader-overlay" class="reader-overlay hidden" role="region" aria-label="Accessible Portfolio Reader">
+    <div class="reader-drawer">
+      <div class="reader-drawer-top">
+        <button id="reader-close-btn" class="btn btn-outline btn-sm">✕ Close Reader</button>
+      </div>
+      <div id="reader-content" class="reader-content-body">
+        <!-- Injected dynamically by ReaderMode.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL Fallback Container -->
+  <noscript>
+    <div class="webgl-fallback-banner">
+      <h2>JavaScript is Required</h2>
+      <p>Please enable JavaScript in your browser to experience the 3D planet portfolio.</p>
+    </div>
+  </noscript>
+  <div id="webgl-error" class="webgl-fallback-banner hidden">
+    <h2>WebGL Not Supported</h2>
+    <p>Your browser or device does not have WebGL enabled. You can still read the entire portfolio in 2D Reader Mode below.</p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
