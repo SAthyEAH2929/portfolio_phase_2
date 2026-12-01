@@ -147,6 +147,26 @@ export const portfolioData = {
         github: "https://github.com"
       },
       accentColor: "#81BFBC"
+    },
+    {
+      id: "retroj2me",
+      title: "RetroJ2ME",
+      badge: "Desktop Emulator & Launcher",
+      status: "Beta Testing",
+      shortDesc: "A modern Windows desktop launcher for classic Java ME (J2ME) mobile games, with an organized game library and an integrated FreeJ2ME-Plus emulator.",
+      fullDesc: "Built RetroJ2ME to bring classic Java mobile gaming to modern Windows PCs. The application provides a desktop library for importing and organizing JAR games, classic mobile device profiles, recently played tracking, configurable emulator settings, and an integrated FreeJ2ME-Plus runtime. The Windows distribution includes a bundled Java runtime to simplify setup.",
+      technologies: [".NET 10", "C#", "Avalonia UI", "Java 21", "FreeJ2ME-Plus", "MVVM Architecture", "Inno Setup"],
+      highlights: [
+        "Desktop game library with JAR import and recently played tracking",
+        "Integrated FreeJ2ME-Plus emulator for launching Java ME games",
+        "Classic mobile device profiles and emulator configuration",
+        "Windows installer with a bundled Java runtime"
+      ],
+      links: {
+        demo: "https://github.com/SAthyEAH2929/RetroJ2ME/releases",
+        github: "https://github.com/SAthyEAH2929/RetroJ2ME"
+      },
+      accentColor: "#F2CC8F"
     }
   ],
 
