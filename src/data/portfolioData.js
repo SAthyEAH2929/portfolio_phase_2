@@ -109,46 +109,6 @@ export const portfolioData = {
       accentColor: "#9D84B7"
     },
     {
-      id: "battle-guys",
-      title: "BATTLE GUYS",
-      badge: "2D Action Platformer",
-      status: "Featured Project",
-      shortDesc: "Fast-paced 2D action platformer with fluid movement, enemy AI combat routines, weapon systems, and responsive physics.",
-      fullDesc: "Created a vibrant 2D platformer action game with smooth player controls, enemy interactions, and engaging level progression. Implemented core gameplay mechanics such as dynamic jumping, collision detection, sprite state machine animations, and custom combat physics for an ultra-responsive retro gameplay experience.",
-      technologies: ["Unity 2D", "C#", "2D Game Design", "Sprite Animation", "Physics System 2D", "Enemy AI FSM", "Particle VFX"],
-      highlights: [
-        "Tight, responsive 2D platforming physics with wall-slide, coyote time, and variable jump height",
-        "Finite State Machine (FSM) driven enemy AI with patrol, aggro, and attack behaviors",
-        "Custom sprite animation controllers with particle effects on impacts, slashes, and landings",
-        "Multi-stage levels with parallax backgrounds and collectible power-up systems"
-      ],
-      links: {
-        demo: "#",
-        github: "https://github.com",
-        video: "#"
-      },
-      accentColor: "#E07A5F"
-    },
-    {
-      id: "stealth-game",
-      title: "3D Stealth Infiltration",
-      badge: "3D Prototype",
-      status: "Prototype",
-      shortDesc: "Third-person tactical stealth prototype featuring enemy vision cones, detection meters, dynamic cover systems, and patrol paths.",
-      fullDesc: "An in-depth stealth gameplay prototype experimenting with AI perception (hearing radius & field of view raycasting), dynamic alert levels (unaware, suspicious, alert, combat), and stealth takedown mechanics.",
-      technologies: ["Unity 3D", "C#", "AI Vision Raycasting", "NavMesh Navigation", "Cinemachine", "Cover Mechanics"],
-      highlights: [
-        "Cone of sight visualizer with dynamic shadow occlusions",
-        "Suspicion meter with audio distraction lures (stone throwing / whistle)",
-        "Smooth third-person camera transitions with smart occlusion clipping"
-      ],
-      links: {
-        demo: "#",
-        github: "https://github.com"
-      },
-      accentColor: "#81BFBC"
-    },
-    {
       id: "retroj2me",
       title: "RetroJ2ME",
       badge: "Desktop Emulator & Launcher",
