@@ -367,77 +367,43 @@ export class Zones {
 
     zoneGroup.add(p1Group);
 
-    // 3. Project Kiosk B: BATTLE GUYS (2D Platformer)
+    // 3. Project Kiosk B: RetroJ2ME (Desktop Emulator)
     const p2Group = new THREE.Group();
-    p2Group.position.set(0, 0.25, -2.1);
+    p2Group.position.set(2.2, 0.25, 0.6);
+    p2Group.rotation.y = -Math.PI / 4;
 
-    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.5, 8), createToonMaterial(PALETTE.terracotta));
-    applyToonStyle(base2, PALETTE.terracotta, { outlineThickness: 0.03 });
+    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.5, 8), createToonMaterial(PALETTE.tealDark));
+    applyToonStyle(base2, PALETTE.tealDark, { outlineThickness: 0.03 });
     p2Group.add(base2);
 
-    // Retro Arcade Cabinet
+    // Retro mobile-game display cabinet
     const arcadeGeo = new THREE.BoxGeometry(0.9, 1.4, 0.8);
-    const arcadeMesh = new THREE.Mesh(arcadeGeo, createToonMaterial('#D64545'));
+    const arcadeMesh = new THREE.Mesh(arcadeGeo, createToonMaterial('#263B4A'));
     arcadeMesh.position.y = 0.95;
-    applyToonStyle(arcadeMesh, '#D64545', { outlineThickness: 0.03 });
+    applyToonStyle(arcadeMesh, '#263B4A', { outlineThickness: 0.03 });
     p2Group.add(arcadeMesh);
 
-    // Glowing Pixel Screen
+    // Glowing classic Java-game screen
     const screenGeo = new THREE.PlaneGeometry(0.6, 0.5);
-    const screenMat = createToonMaterial(PALETTE.gold, {
-      emissive: new THREE.Color(PALETTE.gold),
+    const screenMat = createToonMaterial(PALETTE.crystalGlow, {
+      emissive: new THREE.Color(PALETTE.crystalGlow),
       emissiveIntensity: 0.8
     });
     const screen = new THREE.Mesh(screenGeo, screenMat);
     screen.position.set(0, 1.1, 0.41);
     p2Group.add(screen);
 
-    const tag2 = this.createFloatingBadge("⚔️ BATTLE GUYS", "#E07A5F");
+    const tag2 = this.createFloatingBadge("📱 RetroJ2ME", "#81BFBC");
     tag2.position.set(0, 2.3, 0);
     p2Group.add(tag2);
 
     zoneGroup.add(p2Group);
 
-    // 4. Project Kiosk C: 3D Stealth Infiltration Prototype
-    const p3Group = new THREE.Group();
-    p3Group.position.set(2.2, 0.25, 0.6);
-    p3Group.rotation.y = -Math.PI / 4;
-
-    const base3 = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.5, 8), createToonMaterial(PALETTE.tealDark));
-    applyToonStyle(base3, PALETTE.tealDark, { outlineThickness: 0.03 });
-    p3Group.add(base3);
-
-    // Surveillance Radar Tower
-    const towerGeo = new THREE.CylinderGeometry(0.3, 0.5, 1.4, 6);
-    const towerMesh = new THREE.Mesh(towerGeo, createToonMaterial(PALETTE.slate));
-    towerMesh.position.y = 0.95;
-    applyToonStyle(towerMesh, PALETTE.slate, { outlineThickness: 0.03 });
-    p3Group.add(towerMesh);
-
-    // Rotating Radar Dish
-    const dishGeo = new THREE.ConeGeometry(0.5, 0.3, 6);
-    const dishMat = createToonMaterial(PALETTE.crystalGlow, {
-      emissive: new THREE.Color(PALETTE.crystalGlow),
-      emissiveIntensity: 0.6
-    });
-    const dish = new THREE.Mesh(dishGeo, dishMat);
-    dish.position.set(0, 1.8, 0);
-    dish.rotation.x = Math.PI / 3;
-    p3Group.add(dish);
-
-    const tag3 = this.createFloatingBadge("👁️ 3D Stealth", "#81BFBC");
-    tag3.position.set(0, 2.5, 0);
-    p3Group.add(tag3);
-
-    zoneGroup.add(p3Group);
-
-    // Floating badges and radar rotation animation
+    // Floating project badges
     this.animatedProps.push({
       update: (time) => {
-        dish.rotation.y = time * 2;
         tag1.position.y = 2.5 + Math.sin(time * 2.5) * 0.1;
         tag2.position.y = 2.3 + Math.sin(time * 2.5 + 1.2) * 0.1;
-        tag3.position.y = 2.5 + Math.sin(time * 2.5 + 2.4) * 0.1;
       }
     });
 
@@ -454,14 +420,8 @@ export class Zones {
     });
     this.registerInteractive(arcadeMesh, {
       zoneId: "projects",
-      projectId: "battle-guys",
-      title: "BATTLE GUYS (2D Action)",
-      type: "project"
-    });
-    this.registerInteractive(towerMesh, {
-      zoneId: "projects",
-      projectId: "stealth-game",
-      title: "3D Stealth Prototype",
+      projectId: "retroj2me",
+      title: "RetroJ2ME (Desktop Emulator)",
       type: "project"
     });
     this.registerInteractive(plazaMesh, {
